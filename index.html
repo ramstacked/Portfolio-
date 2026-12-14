@@ -191,6 +191,188 @@
     }
     .copy:hover { background: var(--blue); color: var(--paper); transform: translateY(-1px); }
 
+
+
+    /* ---------- Project lab dashboard ---------- */
+    .lab-dashboard {
+      --dash-bg: #090f16;
+      --dash-panel: #101a24;
+      --dash-panel-2: #142230;
+      --dash-line: #263746;
+      --dash-text: #e7f0f5;
+      --dash-muted: #91a5b3;
+      --dash-green: #55e6a5;
+      --dash-cyan: #65c9ed;
+      margin: 2rem 0 2.2rem;
+      padding: clamp(1rem, 2.5vw, 1.5rem);
+      color: var(--dash-text);
+      background: radial-gradient(ellipse at 85% 0%, #173044 0%, transparent 38%), var(--dash-bg);
+      border: 1px solid #304656;
+      border-radius: 18px;
+      box-shadow: 0 22px 55px rgba(8, 18, 28, .18);
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+    }
+    .lab-dashboard::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; opacity: .13;
+      background-image: linear-gradient(rgba(116,160,183,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(116,160,183,.18) 1px, transparent 1px);
+      background-size: 28px 28px; mask-image: linear-gradient(to bottom, black, transparent 82%);
+    }
+    .dash-top { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding-bottom:1rem; border-bottom:1px solid var(--dash-line); }
+    .dash-brand { display:flex; align-items:center; gap:10px; font:600 .8rem "IBM Plex Mono",monospace; letter-spacing:.08em; text-transform:uppercase; }
+    .dash-mark { width:34px; height:34px; display:grid; place-items:center; border:1px solid #39775f; border-radius:10px; color:var(--dash-green); background:#10291f; font-size:1.1rem; }
+    .dash-state { display:inline-flex; align-items:center; gap:8px; color:#b9d8ca; font:500 .7rem "IBM Plex Mono",monospace; letter-spacing:.04em; padding:.45rem .7rem; border:1px solid #315c4a; border-radius:999px; background:#10251d; }
+    .dash-state i { width:7px; height:7px; border-radius:50%; background:var(--dash-green); box-shadow:0 0 12px var(--dash-green); animation:dashBlink 2s ease-in-out infinite; }
+    .dash-intro { display:flex; justify-content:space-between; align-items:end; gap:16px; padding:1.25rem 0 1rem; }
+    .dash-kicker { margin:0 0 .35rem; color:var(--dash-cyan); font:500 .68rem "IBM Plex Mono",monospace; letter-spacing:.12em; text-transform:uppercase; }
+    .dash-intro h4 { margin:0; color:var(--dash-text); font:700 clamp(1.2rem,2.5vw,1.65rem)/1.15 "Bricolage Grotesque",sans-serif; }
+    .dash-caption { margin:.45rem 0 0; color:var(--dash-muted); font-size:.82rem; }
+    .dash-id { color:#7993a4; font: .68rem "IBM Plex Mono",monospace; white-space:nowrap; }
+    .dash-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:0 0 12px; }
+    .dash-metric { min-width:0; padding:.8rem .9rem; background:rgba(16,26,36,.88); border:1px solid var(--dash-line); border-radius:12px; }
+    .dash-metric span { display:block; color:var(--dash-muted); font: .65rem "IBM Plex Mono",monospace; letter-spacing:.06em; text-transform:uppercase; }
+    .dash-metric strong { display:block; margin-top:.25rem; color:var(--dash-text); font:700 1.25rem "Bricolage Grotesque",sans-serif; }
+    .dash-metric small { color:var(--dash-green); font-size:.68rem; }
+    .dash-grid { display:grid; grid-template-columns:1.08fr 1fr; gap:12px; }
+    .dash-panel { min-width:0; padding:1rem; background:rgba(16,26,36,.94); border:1px solid var(--dash-line); border-radius:13px; }
+    .dash-panel-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:.85rem; }
+    .dash-panel-head h5 { margin:0; color:var(--dash-text); font:600 .82rem "IBM Plex Mono",monospace; }
+    .dash-chip { color:var(--dash-cyan); font: .62rem "IBM Plex Mono",monospace; padding:.22rem .45rem; border:1px solid #31556a; border-radius:5px; }
+    .lab-nodes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; align-items:stretch; }
+    .lab-node { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; min-height:102px; padding:.65rem .35rem; text-align:center; border:1px solid #304758; border-radius:10px; background:linear-gradient(145deg,#172938,#101a24); position:relative; }
+    .lab-node:not(:last-child)::after { content:""; position:absolute; width:9px; height:1px; right:-9px; top:50%; background:var(--dash-green); box-shadow:0 0 7px #55e6a5; }
+    .node-icon { width:35px; height:35px; display:grid; place-items:center; border-radius:9px; color:var(--dash-green); background:#17372d; border:1px solid #2e654f; font:600 .75rem "IBM Plex Mono",monospace; }
+    .lab-node:nth-child(2) .node-icon { color:var(--dash-cyan); background:#15313e; border-color:#315d70; }
+    .lab-node:nth-child(3) .node-icon { color:#e8c779; background:#332d1b; border-color:#65552d; }
+    .lab-node strong { color:var(--dash-text); font-size:.72rem; line-height:1.2; }
+    .lab-node small { color:var(--dash-muted); font-size:.62rem; line-height:1.2; }
+    .dash-terminal { margin-top:10px; overflow:hidden; border:1px solid #263d4a; border-radius:9px; background:#080e14; }
+    .terminal-bar { display:flex; align-items:center; gap:5px; padding:.55rem .7rem; border-bottom:1px solid #1d303c; color:#78909e; font: .62rem "IBM Plex Mono",monospace; }
+    .terminal-bar i { width:6px; height:6px; border-radius:50%; background:#526574; }
+    .terminal-bar span { margin-left:auto; }
+    .terminal-lines { padding:.65rem .75rem; color:#9fb4c0; font: .67rem/1.8 "IBM Plex Mono",monospace; }
+    .terminal-lines p { margin:0; overflow-wrap:anywhere; }
+    .terminal-lines .prompt { color:var(--dash-green); }
+    .terminal-lines .info { color:var(--dash-cyan); }
+    .terminal-lines .muted { color:#667f8e; }
+    .dash-activity { display:grid; gap:0; }
+    .activity-row { display:grid; grid-template-columns:22px 1fr auto; align-items:start; gap:9px; padding:.62rem 0; border-bottom:1px solid #233541; }
+    .activity-row:last-child { border-bottom:0; padding-bottom:0; }
+    .activity-icon { width:21px; height:21px; display:grid; place-items:center; border-radius:6px; color:var(--dash-green); background:#17372d; font-size:.7rem; }
+    .activity-row strong { display:block; color:#dce8ed; font-size:.73rem; font-weight:600; }
+    .activity-row small { display:block; margin-top:2px; color:var(--dash-muted); font-size:.65rem; line-height:1.4; }
+    .activity-tag { color:#86cbb0; font: .6rem "IBM Plex Mono",monospace; white-space:nowrap; }
+    .dash-bottom { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:12px; padding:.75rem .9rem; border:1px solid #2a4654; border-radius:10px; background:rgba(12,24,33,.8); }
+    .dash-bottom strong { display:block; color:#dce8ed; font-size:.72rem; }
+    .dash-bottom span { display:block; color:var(--dash-muted); font-size:.65rem; }
+    .dash-disclaimer { margin:.75rem 0 0; color:#8296a3; font-size:.68rem; line-height:1.5; }
+    @keyframes dashBlink { 0%,100%{opacity:.55} 50%{opacity:1} }
+    @keyframes dashSweep { from{transform:translateX(-120%)} to{transform:translateX(120%)} }
+    .lab-node { animation:dashLift .7s both; animation-delay:calc(var(--node) * 140ms); }
+    @keyframes dashLift { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+    @media(max-width:680px) {
+      .dash-grid { grid-template-columns:1fr; }
+      .dash-intro { align-items:start; flex-direction:column; }
+      .dash-id { white-space:normal; }
+    }
+    @media(max-width:420px) {
+      .dash-metrics { grid-template-columns:1fr; }
+      .lab-nodes { grid-template-columns:1fr; }
+      .lab-node { min-height:76px; flex-direction:row; justify-content:flex-start; text-align:left; padding:.65rem .8rem; }
+      .lab-node:not(:last-child)::after { width:1px; height:9px; right:auto; left:25px; top:100%; }
+      .lab-node strong,.lab-node small { display:block; }
+      .lab-node div:last-child { display:flex; flex-direction:column; gap:3px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .lab-dashboard *, .lab-dashboard *::before, .lab-dashboard *::after { animation:none !important; scroll-behavior:auto !important; }
+    }
+
+
+    /* ---------- Architecture visualization ---------- */
+    .architecture-dashboard { --arch-line:#365366; }
+    .arch-canvas { padding:1rem; border:1px solid #243b4b; border-radius:14px; background:rgba(5,12,19,.62); }
+    .arch-zone { min-width:0; }
+    .arch-zone-label { display:flex; align-items:center; gap:9px; margin:0 0 8px; color:#8ea5b4; font: .61rem "IBM Plex Mono",monospace; letter-spacing:.1em; }
+    .arch-zone-label span { color:#65c9ed; }
+    .arch-node { min-width:0; display:grid; grid-template-columns:42px minmax(0,1fr) auto; align-items:center; gap:12px; padding:.85rem 1rem; border:1px solid #31495a; border-radius:11px; background:linear-gradient(110deg,rgba(22,42,57,.98),rgba(13,25,36,.98)); position:relative; animation:dashLift .65s both; }
+    .arch-node strong { display:block; color:#e7f0f5; font-size:.82rem; line-height:1.3; }
+    .arch-node small { display:block; margin-top:3px; color:#91a5b3; font-size:.68rem; line-height:1.45; }
+    .arch-icon { width:40px; height:40px; display:grid; place-items:center; border:1px solid #39775f; border-radius:9px; color:#55e6a5; background:#10291f; font:600 .66rem "IBM Plex Mono",monospace; }
+    .host-node { border-color:#39775f; }
+    .firewall-node { border-color:#8b7040; }
+    .firewall-node .arch-icon { color:#e8c779; background:#332d1b; border-color:#65552d; }
+    .target-node .arch-icon { color:#ffad91; background:#35241f; border-color:#704b3c; }
+    .analysis-node .arch-icon,.api-node .arch-icon { color:#65c9ed; background:#15313e; border-color:#315d70; }
+    .data-node .arch-icon { color:#b9a6ff; background:#292342; border-color:#514576; }
+    .siem-node .arch-icon { color:#65c9ed; background:#15313e; border-color:#315d70; }
+    .arch-node-tag { color:#9fcbb9; font: .56rem "IBM Plex Mono",monospace; padding:.25rem .4rem; border:1px solid #315c4a; border-radius:5px; white-space:nowrap; }
+    .arch-link { height:43px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; color:#81a5b7; font:.58rem "IBM Plex Mono",monospace; text-align:center; }
+    .arch-link i { width:1px; height:14px; background:#55e6a5; position:relative; box-shadow:0 0 8px #55e6a5; }
+    .arch-link i::after { content:""; position:absolute; left:-3px; bottom:-1px; width:6px; height:6px; border-right:1px solid #55e6a5; border-bottom:1px solid #55e6a5; transform:rotate(45deg); }
+    .arch-branch { height:28px; display:flex; justify-content:center; position:relative; }
+    .arch-branch::before { content:""; position:absolute; top:0; height:13px; width:50%; border-top:1px solid #65c9ed; border-left:1px solid #65c9ed; border-right:1px solid #65c9ed; }
+    .arch-branch span { position:absolute; top:13px; width:1px; height:15px; background:#65c9ed; }
+    .arch-branch span:first-child { left:25%; } .arch-branch span:last-child { right:25%; }
+    .arch-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .arch-tool-tags { grid-column:2 / -1; display:flex; flex-wrap:wrap; gap:5px; }
+    .arch-tool-tags b { color:#9edcc3; background:#142d25; border:1px solid #315c4a; border-radius:5px; padding:.18rem .38rem; font: .55rem "IBM Plex Mono",monospace; }
+    .telemetry-link { height:48px; }
+    .short-link { height:38px; }
+    .arch-split { height:30px; display:flex; justify-content:center; position:relative; }
+    .arch-split::before { content:""; position:absolute; top:0; width:50%; height:13px; border-top:1px solid #b9a6ff; border-left:1px solid #b9a6ff; border-right:1px solid #65c9ed; }
+    .arch-split span { position:absolute; top:13px; height:17px; width:1px; background:#b9a6ff; }
+    .arch-split span:first-child { left:25%; } .arch-split span:last-child { right:25%; background:#65c9ed; }
+    .data-columns { margin-top:0; }
+    .arch-legend { display:flex; flex-wrap:wrap; gap:14px; margin-top:1rem; padding-top:.8rem; border-top:1px solid #243b4b; color:#8ea5b4; font:.58rem "IBM Plex Mono",monospace; }
+    .arch-legend span { display:flex; align-items:center; gap:6px; }
+    .arch-legend i { width:7px; height:7px; border-radius:50%; display:inline-block; }
+    .legend-host { background:#55e6a5; } .legend-network { background:#e8c779; } .legend-data { background:#65c9ed; }
+    @media(max-width:520px) {
+      .arch-canvas { padding:.7rem; }
+      .arch-node { grid-template-columns:36px minmax(0,1fr); gap:9px; padding:.75rem; }
+      .arch-icon { width:34px; height:34px; font-size:.58rem; }
+      .arch-node-tag { grid-column:2; justify-self:start; }
+      .arch-columns { gap:8px; }
+      .arch-columns .arch-node { align-content:start; }
+      .arch-columns .arch-node strong { font-size:.72rem; }
+      .arch-columns .arch-node small { font-size:.62rem; }
+      .arch-tool-tags { grid-column:1 / -1; }
+      .arch-zone-label { font-size:.54rem; letter-spacing:.05em; }
+    }
+
+    /* ---------- Interactive technical toolkit ---------- */
+    .skill-selector { display:flex; flex-wrap:wrap; gap:.55rem; margin:0 0 1.25rem; }
+    .skill-filter { border:1px solid var(--rule); background:transparent; color:var(--muted); border-radius:999px; padding:.48rem .85rem; font:500 .72rem "IBM Plex Mono",monospace; cursor:pointer; transition:background .2s,color .2s,border-color .2s,transform .2s; }
+    .skill-filter:hover { transform:translateY(-2px); border-color:var(--blue); color:var(--text); }
+    .skill-filter[aria-pressed="true"] { background:var(--blue); border-color:var(--blue); color:#fff; }
+    .tools-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+    .tool-card { min-width:0; position:relative; overflow:hidden; padding:1.25rem; border:1px solid var(--rule); border-radius:14px; background:var(--card); transition:transform .22s,border-color .22s,box-shadow .22s; }
+    .tool-card:hover { transform:translateY(-4px); border-color:var(--blue); box-shadow:0 12px 28px rgba(42,58,156,.09); }
+    .tool-card[hidden] { display:none; }
+    .tool-card::after { content:""; position:absolute; width:110px; height:110px; right:-38px; top:-42px; border:1px solid color-mix(in srgb,var(--blue) 16%,transparent); border-radius:50%; box-shadow:0 0 0 12px color-mix(in srgb,var(--blue) 4%,transparent),0 0 0 25px color-mix(in srgb,var(--blue) 3%,transparent); pointer-events:none; }
+    .tool-card-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:.85rem; }
+    .tool-mark { display:grid; place-items:center; width:42px; height:42px; flex:0 0 42px; border-radius:11px; background:color-mix(in srgb,var(--blue) 10%,transparent); color:var(--blue); font:700 .72rem "IBM Plex Mono",monospace; letter-spacing:-.04em; }
+    .tool-tag { display:inline-flex; align-items:center; width:max-content; border-radius:999px; padding:.25rem .55rem; font:500 .59rem "IBM Plex Mono",monospace; letter-spacing:.06em; text-transform:uppercase; border:1px solid var(--rule); color:var(--muted); }
+    .tool-tag.red-tag { color:#c34a65; border-color:color-mix(in srgb,#c34a65 35%,var(--rule)); background:color-mix(in srgb,#c34a65 8%,transparent); }
+    .tool-tag.blue-tag { color:var(--blue); border-color:color-mix(in srgb,var(--blue) 35%,var(--rule)); background:color-mix(in srgb,var(--blue) 8%,transparent); }
+    .tool-tag.both-tag { color:#16845c; border-color:color-mix(in srgb,#16845c 35%,var(--rule)); background:color-mix(in srgb,#16845c 8%,transparent); }
+    .tool-name { margin:0 0 .2rem; font:700 1rem "Bricolage Grotesque",system-ui,sans-serif; letter-spacing:.01em; }
+    .tool-subtitle { margin:0 0 .7rem; color:var(--muted); font:.67rem "IBM Plex Mono",monospace; }
+    .tool-desc { margin:0 0 1rem; color:var(--muted); font-size:.82rem; line-height:1.65; }
+    .concept-chips { display:flex; flex-wrap:wrap; gap:.4rem; }
+    .chip { display:inline-flex; padding:.28rem .5rem; border-radius:6px; border:1px solid var(--rule); color:var(--muted); background:color-mix(in srgb,var(--paper) 65%,transparent); font:.61rem "IBM Plex Mono",monospace; }
+    .skills-footnote { margin:.9rem 0 0; color:var(--muted); font-size:.7rem; line-height:1.55; }
+    @media(max-width:650px) { .tools-grid { grid-template-columns:1fr; } .tool-card { padding:1.05rem; } }
+
+    /* ---------- Clean, full-width project architecture ---------- */
+    .project-architecture { width:100%; margin:1.5rem 0 1.8rem; }
+    .project-architecture-top { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:.55rem; color:var(--muted); font:.62rem "IBM Plex Mono",monospace; letter-spacing:.1em; }
+    .project-architecture-top span:last-child { color:#239469; }
+    .architecture-svg { display:block; width:100%; height:auto; overflow:visible; color:var(--muted); }
+    .architecture-caption { margin:.65rem 0 0; color:var(--muted); font-size:.72rem; line-height:1.5; }
+    @media(max-width:650px) { .project-architecture { overflow-x:auto; padding-bottom:.5rem; } .architecture-svg { width:760px; max-width:none; } .project-architecture-top { min-width:760px; } }
+
     /* ---------- Section frame ---------- */
     .section {
       padding-block: clamp(56px, 9vh, 92px);
@@ -602,19 +784,19 @@
 
   <header class="hero" id="top">
     <h1 class="hero-name">S.Ramkumar</h1>
-    <p class="hero-role">Currently pursuing MCA (2025–2027) at Madurai Kamaraj University (MKU), Madurai, focusing on network security, penetration testing, and SOC operations.</p>
-    <p class="hero-subnote">Building hands-on security labs, inspecting network traffic, and documenting how exposures look from both sides.</p>
+    <p class="hero-role">MCA Student | Aspiring SOC Analyst</p>
+    <p class="hero-subnote">Interested in cybersecurity, network security, vulnerability assessment and security operations. Building practical skills through hands-on labs and structured learning.</p>
   </header>
 
   <section class="section" id="about">
     <h2>About</h2>
     <div class="body">
-      <p class="about-lead">I am S.Ramkumar, an MCA student at <mark>Madurai Kamaraj University</mark> learning by testing and observing systems.</p>
-      <p class="about-intro">I enjoy setting up practice environments, scanning and probing services safely in isolated labs, and analyzing packet captures and logs to understand what happens on the wire. My goal is to grow into a strong cybersecurity or SOC role where careful investigation and clear reporting matter.</p>
+      <p class="about-lead">I am S. Ramkumar, an MCA student at <mark>Madurai Kamaraj University</mark> with a strong interest in cybersecurity and security operations.</p>
+      <p class="about-intro">I am developing practical knowledge in networking, Linux, vulnerability assessment, penetration-testing fundamentals and network traffic analysis. Through TryHackMe learning paths and my personal cybersecurity lab, I practise with tools such as Nmap, Metasploit and Wireshark. I am currently building my understanding of SOC workflows, SIEM concepts, log analysis and incident response. My career goal is to begin in a SOC Analyst or other entry-level cybersecurity role, contribute carefully, and continue learning from real security operations.</p>
       <ul class="about-notes">
-        <li><strong>What I study</strong><span>Master of Computer Applications (MKU, 2025–2027) alongside networking, Linux, vulnerability assessment, penetration testing, and traffic analysis.</span></li>
-        <li><strong>What I want</strong><span>An internship or entry-level role in cybersecurity or SOC operations, where I can contribute and keep learning on real-world workflows.</span></li>
-        <li><strong>How I work</strong><span>I record each testing step and match it against traffic and system logs so every finding is reproducible and clear.</span></li>
+        <li><strong>Education</strong><span>Master of Computer Applications (MCA), Madurai Kamaraj University, 2025–2027 (currently pursuing).</span></li>
+        <li><strong>Technical focus</strong><span>Networking fundamentals, Linux, Nmap, Metasploit, Wireshark, vulnerability assessment and security monitoring fundamentals.</span></li>
+        <li><strong>Career direction</strong><span>Aspiring SOC Analyst, focused on alert investigation, log analysis, incident-response fundamentals and clear technical documentation.</span></li>
       </ul>
     </div>
   </section>
@@ -626,6 +808,73 @@
       <p class="project-sub">A personal cybersecurity lab for testing and monitoring in one environment.</p>
       <ul class="tools" aria-label="Tools used"><li>Nmap</li><li>Metasploit</li><li>Wireshark</li><li>Linux</li></ul>
 
+      <div class="project-architecture" aria-label="Large network security architecture diagram">
+        <div class="project-architecture-top">
+           
+        </div>
+        <svg class="architecture-svg" viewBox="0 0 900 340" role="img" aria-labelledby="networkTitle networkDesc" xmlns="http://www.w3.org/2000/svg">
+          <title id="networkTitle">Network security architecture with firewall, DMZ and internal zone</title>
+          <desc id="networkDesc">An internet attacker connects through a firewall to a DMZ containing a web server, IDS or IPS and Splunk SIEM, then to an internal zone with a SOC analyst, Kali Linux, a victim virtual machine and monitoring.</desc>
+          <defs>
+            <marker id="arrow-r" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#e45b72" stroke-width="1"/></marker>
+            <marker id="arrow-b" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#4b9fc1" stroke-width="1"/></marker>
+          </defs>
+          <g font-family="IBM Plex Mono, monospace" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Internet / external source -->
+            <rect x="20" y="130" width="110" height="80" rx="5" fill="rgba(228,91,114,.055)" stroke="#e45b72" stroke-width="1.5"/>
+            <text x="75" y="160" text-anchor="middle" fill="#e45b72" font-size="11" font-weight="600">INTERNET</text>
+            <text x="75" y="178" text-anchor="middle" fill="#e45b72" font-size="9" opacity=".8">EXTERNAL</text>
+            <text x="75" y="197" text-anchor="middle" fill="#e45b72" font-size="17">↗</text>
+            <line x1="130" y1="170" x2="195" y2="170" stroke="#e45b72" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-r)" opacity=".8"><animate attributeName="stroke-dashoffset" values="0;-18" dur="1.4s" repeatCount="indefinite"/></line>
+
+            <!-- Firewall -->
+            <rect x="200" y="120" width="90" height="100" rx="5" fill="rgba(75,159,193,.055)" stroke="#4b9fc1" stroke-width="1.5"/>
+            <text x="245" y="157" text-anchor="middle" fill="#4b9fc1" font-size="10" font-weight="600">FIREWALL</text>
+            <text x="245" y="181" text-anchor="middle" fill="#4b9fc1" font-size="21">▤</text>
+            <text x="245" y="204" text-anchor="middle" fill="#4b9fc1" font-size="8" opacity=".85">IDS / IPS</text>
+            <line x1="290" y1="170" x2="345" y2="170" stroke="#4b9fc1" stroke-width="1.5" marker-end="url(#arrow-b)" opacity=".8"/>
+
+            <!-- DMZ zone -->
+            <rect x="350" y="60" width="200" height="220" rx="7" fill="rgba(75,159,193,.025)" stroke="rgba(75,159,193,.55)" stroke-width="1.2" stroke-dasharray="6 4"/>
+            <text x="450" y="82" text-anchor="middle" fill="#4b9fc1" font-size="9" letter-spacing="2.5">DMZ ZONE</text>
+            <rect x="370" y="95" width="80" height="60" rx="4" fill="rgba(228,91,114,.055)" stroke="#e45b72" stroke-width="1.2"/>
+            <text x="410" y="121" text-anchor="middle" fill="#e45b72" font-size="9">WEB SERVER</text>
+            <text x="410" y="140" text-anchor="middle" fill="#e45b72" font-size="16">◎</text>
+            <rect x="470" y="95" width="65" height="60" rx="4" fill="rgba(75,159,193,.06)" stroke="#4b9fc1" stroke-width="1.2"/>
+            <text x="502" y="121" text-anchor="middle" fill="#4b9fc1" font-size="9">IDS / IPS</text>
+            <text x="502" y="140" text-anchor="middle" fill="#4b9fc1" font-size="16">◉</text>
+            <line x1="502" y1="155" x2="502" y2="190" stroke="#4b9fc1" stroke-width="1.2" opacity=".8" marker-end="url(#arrow-b)"/>
+            <rect x="455" y="195" width="100" height="60" rx="4" fill="rgba(35,148,105,.06)" stroke="#239469" stroke-width="1.4"/>
+            <text x="505" y="220" text-anchor="middle" fill="#239469" font-size="10" font-weight="600">SPLUNK</text>
+            <text x="505" y="237" text-anchor="middle" fill="#239469" font-size="9">SIEM</text>
+            <text x="505" y="249" text-anchor="middle" fill="#239469" font-size="11">▥</text>
+            <line x1="550" y1="170" x2="610" y2="170" stroke="#4b9fc1" stroke-width="1.5" marker-end="url(#arrow-b)" opacity=".8"/>
+
+            <!-- Internal zone -->
+            <rect x="615" y="50" width="200" height="240" rx="7" fill="rgba(75,159,193,.025)" stroke="rgba(75,159,193,.45)" stroke-width="1.2" stroke-dasharray="6 4"/>
+            <text x="715" y="72" text-anchor="middle" fill="#4b9fc1" font-size="9" letter-spacing="2">INTERNAL ZONE</text>
+            <rect x="630" y="85" width="80" height="60" rx="4" fill="rgba(75,159,193,.06)" stroke="#4b9fc1" stroke-width="1.2"/>
+            <text x="670" y="109" text-anchor="middle" fill="#4b9fc1" font-size="8">SOC ANALYST</text>
+            <text x="670" y="130" text-anchor="middle" fill="#4b9fc1" font-size="19">⌘</text>
+            <rect x="725" y="85" width="80" height="60" rx="4" fill="rgba(228,91,114,.055)" stroke="#e45b72" stroke-width="1.2"/>
+            <text x="765" y="109" text-anchor="middle" fill="#e45b72" font-size="8">KALI LINUX</text>
+            <text x="765" y="130" text-anchor="middle" fill="#e45b72" font-size="19">▣</text>
+            <rect x="630" y="175" width="80" height="60" rx="4" fill="rgba(190,132,58,.055)" stroke="#be843a" stroke-width="1.2"/>
+            <text x="670" y="199" text-anchor="middle" fill="#be843a" font-size="8">VICTIM VM</text>
+            <text x="670" y="220" text-anchor="middle" fill="#be843a" font-size="19">▣</text>
+            <rect x="725" y="175" width="80" height="60" rx="4" fill="rgba(35,148,105,.055)" stroke="#239469" stroke-width="1.2"/>
+            <text x="765" y="199" text-anchor="middle" fill="#239469" font-size="8">MONITORING</text>
+            <text x="765" y="219" text-anchor="middle" fill="#239469" font-size="18">⌁</text>
+            <line x1="670" y1="145" x2="670" y2="175" stroke="#4b9fc1" stroke-width="1.1" opacity=".55"/>
+            <line x1="765" y1="145" x2="765" y2="175" stroke="#e45b72" stroke-width="1.1" opacity=".55"/>
+            <line x1="710" y1="115" x2="725" y2="115" stroke="#9aa7b2" stroke-width="1" opacity=".55"/>
+            <line x1="710" y1="205" x2="725" y2="205" stroke="#9aa7b2" stroke-width="1" opacity=".55"/>
+            <text x="450" y="315" text-anchor="middle" fill="currentColor" opacity=".55" font-size="9" letter-spacing="2">HYBRID SOC · NETWORK SECURITY ARCHITECTURE</text>
+          </g>
+        </svg>
+       
+      </div>
+
       <ul class="stages" id="stages"></ul>
 
       <a class="repo" href="https://github.com/ramstacked/Hybrid-SOC-Penetration-Testing-Lab-Architecture" target="_blank" rel="noopener">Read the project on GitHub</a>
@@ -633,10 +882,27 @@
   </section>
 
   <section class="section" id="skills">
-    <h2>Skills</h2>
+    <h2>Technical Skills</h2>
     <div class="body">
-      <ul class="tabs" role="tablist" id="tabs"></ul>
-      <div class="tool-panel" id="toolPanel" role="tabpanel"></div>
+      <p class="lead-s">Tools and core concepts across security testing, network analysis and security operations.</p>
+      <div class="skill-selector" role="group" aria-label="Filter technical skills">
+        <button class="skill-filter" type="button" data-skill-filter="all" aria-pressed="true">All skills</button>
+        <button class="skill-filter" type="button" data-skill-filter="red" aria-pressed="false">Red team</button>
+        <button class="skill-filter" type="button" data-skill-filter="blue" aria-pressed="false">Blue team</button>
+        <button class="skill-filter" type="button" data-skill-filter="both" aria-pressed="false">Both teams</button>
+        <button class="skill-filter" type="button" data-skill-filter="foundation" aria-pressed="false">Foundations</button>
+      </div>
+      <div class="tools-grid" id="toolsGrid">
+        <article class="tool-card" data-category="red"><div class="tool-card-head"><span class="tool-mark">NMAP</span><span class="tool-tag red-tag">Red team</span></div><h3 class="tool-name">Nmap</h3><p class="tool-subtitle">Network Mapper · Network discovery</p><p class="tool-desc">A network discovery and security auditing tool used to identify hosts, exposed ports and running services in an authorized lab.</p><div class="concept-chips"><span class="chip">Port scanning</span><span class="chip">Service detection</span><span class="chip">OS detection</span><span class="chip">NSE basics</span></div></article>
+        <article class="tool-card" data-category="red"><div class="tool-card-head"><span class="tool-mark">MSF</span><span class="tool-tag red-tag">Red team</span></div><h3 class="tool-name">Metasploit Framework</h3><p class="tool-subtitle">Security validation framework</p><p class="tool-desc">A framework for learning how known vulnerabilities are validated in controlled, intentionally vulnerable lab environments.</p><div class="concept-chips"><span class="chip">Modules</span><span class="chip">Exploit concepts</span><span class="chip">Payload concepts</span><span class="chip">msfconsole</span></div></article>
+        <article class="tool-card" data-category="both"><div class="tool-card-head"><span class="tool-mark">WS</span><span class="tool-tag both-tag">Both teams</span></div><h3 class="tool-name">Wireshark</h3><p class="tool-subtitle">Packet analyzer · Network forensics</p><p class="tool-desc">Captures and inspects network packets to understand protocols, troubleshoot connectivity and investigate unusual traffic.</p><div class="concept-chips"><span class="chip">Packet capture</span><span class="chip">Display filters</span><span class="chip">Protocol analysis</span><span class="chip">PCAP files</span></div></article>
+        
+        <article class="tool-card" data-category="blue"><div class="tool-card-head"><span class="tool-mark">SPL</span><span class="tool-tag blue-tag">Blue team · Learning</span></div><h3 class="tool-name">Splunk</h3><p class="tool-subtitle">SIEM · Log analytics</p><p class="tool-desc">A SIEM platform used to search machine data and support security monitoring. Currently a learning focus for SOC-oriented practice.</p><div class="concept-chips"><span class="chip">Log concepts</span><span class="chip">SPL fundamentals</span><span class="chip">Dashboards</span><span class="chip">Alerts</span></div></article>
+        <article class="tool-card" data-category="both"><div class="tool-card-head"><span class="tool-mark">TUX</span><span class="tool-tag both-tag">Both teams</span></div><h3 class="tool-name">Linux</h3><p class="tool-subtitle">Operating system · Command line</p><p class="tool-desc">Linux fundamentals for navigating systems, managing files and permissions, understanding processes and working in Kali Linux.</p><div class="concept-chips"><span class="chip">CLI</span><span class="chip">File permissions</span><span class="chip">Processes</span><span class="chip">Bash basics</span><span class="chip">Kali Linux</span></div></article>
+        <article class="tool-card" data-category="foundation"><div class="tool-card-head"><span class="tool-mark">NET</span><span class="tool-tag blue-tag">Foundation</span></div><h3 class="tool-name">Networking</h3><p class="tool-subtitle">TCP/IP · Protocols · Architecture</p><p class="tool-desc">Core knowledge for understanding how devices communicate and how network activity can be monitored and investigated.</p><div class="concept-chips"><span class="chip">OSI model</span><span class="chip">TCP/IP</span><span class="chip">DNS / DHCP</span><span class="chip">Subnetting</span><span class="chip">Firewalls</span></div></article>
+        <article class="tool-card" data-category="foundation"><div class="tool-card-head"><span class="tool-mark">WEB</span><span class="tool-tag blue-tag">Development</span></div><h3 class="tool-name">Frontend fundamentals</h3><p class="tool-subtitle">HTML · CSS · JavaScript</p><p class="tool-desc">Frontend knowledge for building web interfaces and understanding browser-side behavior and common web security concepts.</p><div class="concept-chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">DOM basics</span><span class="chip">CORS concepts</span></div></article>
+      </div>
+      <p class="skills-footnote">Skill labels describe areas of learning and practice, not professional certifications or mastery. Splunk is marked as a current learning focus.</p>
     </div>
   </section>
 
@@ -678,7 +944,7 @@
           <span class="years">School</span>
           <div>
             <p class="name">Higher Secondary School</p>
-            <p class="where">Sethurajan Padama Higher Secondary School</p>
+            <p class="where">Sethurajan Padma Higher Secondary School</p>
           </div>
         </li>
       </ol>
@@ -706,7 +972,7 @@
         </li>
         <li>
           <span class="k">linkedin</span>
-          <span>Ramkumar S</span>
+          <a href="https://linkedin.com/in/-ramkumar/" target="_blank" rel="noopener">linkedin.com/in/-ramkumar/</a>
         </li>
         <li>
           <span class="k">based</span>
@@ -776,53 +1042,17 @@ STAGES.forEach((s, i) => {
   stagesEl.appendChild(li);
 });
 
-const TOOLS = [
-  { label: "Security tools", note: "The tools I use most in the lab.", items: ["Nmap", "Metasploit Framework", "Wireshark"] },
-  { label: "Systems", note: "Operating systems I work in.", items: ["Kali Linux", "Linux", "Windows", "Git"] },
-  { label: "Networking", note: "The network knowledge I use when reading traffic.", items: ["TCP/IP", "DNS", "DHCP", "Firewalls", "VPN", "OSI model", "Subnetting"] },
-  { label: "Security work", note: "The practices I am building towards at work.", items: ["Vulnerability assessment", "Penetration testing", "SOC monitoring", "Log analysis", "Incident response basics"] }
-];
-const tabsEl = document.getElementById("tabs");
-const panel = document.getElementById("toolPanel");
-function showTool(idx) {
-  const t = TOOLS[idx];
-  [...tabsEl.querySelectorAll(".tab")].forEach((b, i) => b.setAttribute("aria-selected", String(i === idx)));
-  panel.innerHTML = "";
-  panel.classList.remove("swap");
-  void panel.offsetWidth;
-  panel.classList.add("swap");
-  const p = document.createElement("p");
-  p.className = "lead-s";
-  p.textContent = t.note;
-  const ul = document.createElement("ul");
-  ul.className = "chips";
-  t.items.forEach((item, i) => {
-    const li = document.createElement("li");
-    li.style.setProperty("--i", i);
-    li.textContent = item;
-    ul.appendChild(li);
+const skillFilters = document.querySelectorAll("[data-skill-filter]");
+const skillCards = document.querySelectorAll("#toolsGrid .tool-card");
+skillFilters.forEach(button => {
+  button.addEventListener("click", () => {
+    const filter = button.dataset.skillFilter;
+    skillFilters.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    skillCards.forEach(card => {
+      card.hidden = filter !== "all" && card.dataset.category !== filter;
+    });
   });
-  panel.append(p, ul);
-}
-TOOLS.forEach((t, i) => {
-  const li = document.createElement("li");
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "tab";
-  b.setAttribute("role", "tab");
-  b.textContent = t.label;
-  b.addEventListener("click", () => showTool(i));
-  b.addEventListener("keydown", e => {
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-      const n = (i + (e.key === "ArrowRight" ? 1 : TOOLS.length - 1)) % TOOLS.length;
-      tabsEl.querySelectorAll(".tab")[n].focus();
-      showTool(n);
-    }
-  });
-  li.appendChild(b);
-  tabsEl.appendChild(li);
 });
-showTool(0);
 
 const CERTS = [
   { issuer: "Udemy", name: "Complete Wireshark Course From Level 0 to Advanced For 2026", date: "9 Feb 2026", hours: "8 hours", id: "UC-3fbc7c62-9216-4554-896a-d73a8d35530d", url: "https://ude.my/UC-3fbc7c62-9216-4554-896a-d73a8d35530d" },
