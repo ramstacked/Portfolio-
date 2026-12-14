@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>S.Ramkumar — Portfolio</title>
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <meta name="claude:search" content="Personal portfolio of S.Ramkumar, an MCA student at Madurai Kamaraj University (MKU) in Madurai learning cybersecurity, penetration testing, and SOC operations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+    :root {
+      --paper: #F3EFE6;
+      --card: #FBF9F2;
+      --text: #1B1F3B;
+      --blue: #2A3A9C;
+      --pink: #FF5C8A;
+      --yellow: #FFD84A;
+      --muted: #5B5E7E;
+      --rule: #B9BCD6;
+      --focus: #FF5C8A;
+      --lab: #2A3A9C;
+      --lab-ink: #F3EFE6;
+      --lab-muted: #AEB6E6;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --paper: #13153A;
+        --card: #1B1E4D;
+        --text: #F1EEE6;
+        --blue: #8E9CFF;
+        --pink: #FF7AA2;
+        --yellow: #FFD84A;
+        --muted: #A5A9D6;
+        --rule: #353B84;
+        --focus: #FFD84A;
+        --lab: #0C0E2E;
+        --lab-ink: #F1EEE6;
+        --lab-muted: #8E9CFF;
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --paper: #13153A;
+      --card: #1B1E4D;
+      --text: #F1EEE6;
+      --blue: #8E9CFF;
+      --pink: #FF7AA2;
+      --yellow: #FFD84A;
+      --muted: #A5A9D6;
+      --rule: #353B84;
+      --focus: #FFD84A;
+      --lab: #0C0E2E;
+      --lab-ink: #F1EEE6;
+      --lab-muted: #8E9CFF;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--text);
+      font-family: "Instrument Sans", system-ui, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+      overflow-x: hidden;
+    }
+    a { color: var(--blue); text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+    a:hover { color: var(--pink); }
+    button { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+
+    @keyframes inkIn {
+      from { clip-path: inset(0 100% 0 0); }
+      to   { clip-path: inset(0 0 0 0); }
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(8px) scale(0.96); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes drift {
+      0%, 100% { transform: translate(0, 0); }
+      50%      { transform: translate(6px, -4px); }
+    }
+
+    /* ---------- Top Navigation Bar ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding: 14px 0;
+      background: color-mix(in srgb, var(--paper) 90%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--blue);
+    }
+    .brand {
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      color: var(--blue);
+      text-decoration: none;
+    }
+    .brand:hover { color: var(--pink); }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .nav-links a {
+      display: inline-block;
+      padding: 0.3rem 0.7rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      transition: background 200ms, color 200ms, border-color 200ms;
+    }
+    .nav-links a:hover {
+      background: var(--yellow);
+      color: #1B1F3B;
+      border-color: #1B1F3B;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding-block: clamp(48px, 9vh, 100px) clamp(48px, 7vh, 76px);
+      max-width: 780px;
+    }
+    .hero-name {
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      font-weight: 800;
+      font-stretch: 90%;
+      font-size: clamp(3.6rem, 10.5vw, 7.5rem);
+      line-height: 0.9;
+      letter-spacing: -0.035em;
+      margin: 0;
+      color: var(--blue);
+      text-wrap: balance;
+      animation: inkIn 1100ms 140ms cubic-bezier(.6,.1,.2,1) both;
+    }
+    .hero-role {
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      font-weight: 500;
+      font-size: clamp(1.2rem, 2.3vw, 1.55rem);
+      line-height: 1.38;
+      margin: 1.5rem 0 0;
+      max-width: 44ch;
+      animation: rise 800ms 360ms cubic-bezier(.2,.7,.2,1) both;
+    }
+    .hero-subnote {
+      margin: 0.85rem 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 54ch;
+      animation: rise 800ms 480ms cubic-bezier(.2,.7,.2,1) both;
+    }
+
+    .copy {
+      font-size: 0.85rem;
+      color: var(--blue);
+      background: var(--card);
+      border: 1.5px solid var(--blue);
+      border-radius: 999px;
+      padding: 0.15rem 0.85rem;
+      cursor: pointer;
+      transition: background 220ms, color 220ms, transform 220ms;
+    }
+    .copy:hover { background: var(--blue); color: var(--paper); transform: translateY(-1px); }
+
+    /* ---------- Section frame ---------- */
+    .section {
+      padding-block: clamp(56px, 9vh, 92px);
+      border-top: 2px solid var(--blue);
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+      gap: 20px clamp(28px, 5vw, 72px);
+    }
+    .section > h2 {
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      font-weight: 800;
+      font-stretch: 85%;
+      font-size: clamp(2.4rem, 5.5vw, 3.6rem);
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      margin: 0;
+      color: var(--blue);
+      position: sticky;
+      top: 76px;
+      align-self: start;
+    }
+    .section > .body { min-width: 0; }
+
+    @supports (animation-timeline: view()) {
+      .section > .body {
+        animation: inkIn linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 28%;
+      }
+      .section > h2 {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 20%;
+      }
+    }
+
+    /* ---------- About ---------- */
+    .about-lead {
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      font-weight: 600;
+      font-size: clamp(1.55rem, 3.2vw, 2.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 1rem;
+      max-width: 26ch;
+      text-wrap: balance;
+    }
+    .about-lead mark {
+      background: linear-gradient(transparent 58%, var(--yellow) 58%, var(--yellow) 92%, transparent 92%);
+      color: inherit;
+      padding: 0 0.05em;
+    }
+    .about-intro {
+      margin: 0;
+      max-width: 58ch;
+      color: var(--text);
+    }
+    .about-notes {
+      margin: 2.2rem 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+    .about-notes li {
+      background: var(--card);
+      border: 2px solid var(--blue);
+      padding: 1rem 1.2rem 1.1rem;
+      transition: transform 300ms cubic-bezier(.34,1.3,.64,1), box-shadow 300ms;
+    }
+    .about-notes li:nth-child(2) { margin-left: clamp(0px, 4vw, 40px); }
+    .about-notes li:nth-child(3) { margin-left: clamp(0px, 8vw, 80px); }
+    .about-notes li:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--pink); }
+    .about-notes strong {
+      display: block;
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--blue);
+      margin-bottom: 0.2rem;
+    }
+    .about-notes span { color: var(--text); }
+
+    /* ---------- Project ---------- */
+    .project-title {
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      margin: 0 0 0.6rem;
+      text-wrap: balance;
+    }
+    .project-sub { color: var(--muted); margin: 0 0 1rem; }
+    .tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 1.8rem; padding: 0; list-style: none; }
+    .tools li {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.82rem;
+      padding: 0.25rem 0.7rem;
+      background: var(--yellow);
+      color: #1B1F3B;
+      transform: rotate(var(--r, 0deg));
+      transition: transform 300ms cubic-bezier(.34,1.3,.64,1);
+    }
+    .tools li:nth-child(odd) { --r: -1.2deg; }
+    .tools li:nth-child(even) { --r: 1deg; }
+    .tools li:hover { transform: rotate(0deg) scale(1.08); }
+
+    .stages { margin: 0 0 1.8rem; padding: 0; list-style: none; }
+    .stage { border: 2px solid var(--blue); background: var(--card); margin-bottom: -2px; }
+    .stage-btn {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 1rem 1.1rem;
+      background: none;
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+      transition: background 250ms;
+    }
+    .stage-btn:hover { background: color-mix(in srgb, var(--pink) 14%, transparent); }
+    .stage-num {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.85rem;
+      color: var(--blue);
+      transition: color 250ms;
+    }
+    .stage-btn[aria-expanded="true"] .stage-num { color: var(--pink); }
+    .stage-title { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 1.2rem; line-height: 1.2; }
+    .stage-tool { font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; color: var(--muted); margin-right: 0.8rem; }
+    .stage-plus {
+      width: 1.8rem; height: 1.8rem; position: relative; justify-self: end;
+      border: 2px solid var(--blue);
+      border-radius: 50%;
+      transition: transform 400ms cubic-bezier(.34,1.3,.64,1), background 250ms;
+    }
+    .stage-plus::before, .stage-plus::after {
+      content: ""; position: absolute; left: 50%; top: 50%;
+      width: 10px; height: 2px; background: var(--blue);
+      transform: translate(-50%, -50%);
+      transition: transform 400ms cubic-bezier(.34,1.3,.64,1);
+    }
+    .stage-plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+    .stage-btn[aria-expanded="true"] .stage-plus { transform: rotate(180deg); background: var(--pink); border-color: var(--pink); }
+    .stage-btn[aria-expanded="true"] .stage-plus::after { transform: translate(-50%, -50%) rotate(0deg); }
+    .stage-btn[aria-expanded="true"] .stage-plus::before, .stage-btn[aria-expanded="true"] .stage-plus::after { background: #1B1F3B; }
+
+    .xp { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 500ms cubic-bezier(.2,.7,.2,1); }
+    .xp[data-open="true"] { grid-template-rows: 1fr; }
+    .xp > div { overflow: hidden; min-height: 0; }
+    .xp-inner {
+      padding: 0 1.2rem 1.2rem 4.2rem;
+      transform: translateY(-8px);
+      opacity: 0;
+      transition: transform 500ms cubic-bezier(.2,.7,.2,1), opacity 400ms;
+    }
+    .xp[data-open="true"] .xp-inner { transform: none; opacity: 1; transition-delay: 120ms; }
+    .xp-inner p { margin: 0; max-width: 60ch; }
+
+    .repo {
+      display: inline-block;
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--paper);
+      background: var(--blue);
+      padding: 0.65rem 1.2rem;
+      text-decoration: none;
+      transition: transform 250ms cubic-bezier(.34,1.3,.64,1), background 250ms;
+    }
+    .repo:hover { background: var(--pink); color: #1B1F3B; transform: translate(-3px, -3px); box-shadow: 4px 4px 0 var(--blue); }
+
+    /* ---------- Skills ---------- */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .tab {
+      background: var(--card);
+      border: 2px solid var(--blue);
+      padding: 0.55rem 1rem;
+      cursor: pointer;
+      color: var(--blue);
+      font-weight: 600;
+      transition: background 250ms, color 250ms, transform 250ms cubic-bezier(.34,1.3,.64,1);
+    }
+    .tab:hover { transform: translateY(-2px); }
+    .tab[aria-selected="true"] { background: var(--blue); color: var(--paper); }
+    .tool-panel { padding-top: 1.6rem; min-height: 9rem; }
+    .tool-panel p.lead-s { margin: 0 0 1.2rem; color: var(--muted); max-width: 52ch; }
+    .tool-panel.swap { animation: pop 420ms cubic-bezier(.2,.7,.2,1) both; }
+    .chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .chips li {
+      padding: 0.85rem 1rem;
+      background: var(--card);
+      border: 2px solid var(--blue);
+      font-weight: 600;
+      animation: pop 460ms cubic-bezier(.34,1.3,.64,1) both;
+      animation-delay: calc(var(--i, 0) * 60ms);
+      transition: background 220ms, color 220ms;
+    }
+    .chips li:hover { background: var(--pink); color: #1B1F3B; border-color: var(--pink); }
+
+    /* ---------- Certificates ---------- */
+    .vault-bar { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: space-between; margin-bottom: 1.6rem; }
+    .seg { display: inline-flex; border: 2px solid var(--blue); }
+    .seg button {
+      background: var(--card); border: 0; cursor: pointer;
+      padding: 0.45rem 1rem;
+      color: var(--blue);
+      font-weight: 600;
+      transition: background 220ms, color 220ms;
+    }
+    .seg button + button { border-left: 2px solid var(--blue); }
+    .seg button[aria-pressed="true"] { background: var(--blue); color: var(--paper); }
+    .vault-count { color: var(--muted); font-family: "IBM Plex Mono", monospace; font-size: 0.85rem; }
+
+    .vault {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+      gap: 18px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .vault > li { min-width: 0; animation: pop 480ms cubic-bezier(.34,1.3,.64,1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+    .vault > li[hidden] { display: none; }
+    .sheet {
+      width: 100%;
+      display: flex; flex-direction: column; gap: 14px;
+      padding: 16px;
+      background: var(--card);
+      border: 2px solid var(--blue);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 350ms cubic-bezier(.34,1.3,.64,1), box-shadow 350ms;
+    }
+    .sheet:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--pink); }
+    .sheet-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .sheet-issuer {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.5rem;
+      background: var(--blue);
+      color: var(--paper);
+    }
+    .seal {
+      flex: none;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--pink);
+      color: #1B1F3B;
+      display: grid; place-items: center;
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      transition: transform 500ms cubic-bezier(.34,1.3,.64,1);
+    }
+    .sheet:hover .seal { transform: rotate(-14deg) scale(1.08); }
+    .sheet-name { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 1.2rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+    .sheet-foot { margin-top: auto; font-size: 0.88rem; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+
+    .vault > li.open { grid-column: 1 / -1; }
+    .vault > li.open .sheet { transform: none; box-shadow: none; background: var(--card); border-color: var(--pink); }
+    .vault > li.open .sheet:hover { transform: none; }
+    .vault > li.open .sheet-name { font-size: 1.7rem; }
+    .detail { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 500ms cubic-bezier(.2,.7,.2,1); }
+    .detail[data-open="true"] { grid-template-rows: 1fr; }
+    .detail > div { overflow: hidden; min-height: 0; }
+    .detail-inner {
+      display: grid; gap: 10px;
+      padding: 14px 0 0;
+      margin-top: 2px;
+      border-top: 2px dashed var(--blue);
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 350ms, transform 450ms cubic-bezier(.2,.7,.2,1);
+    }
+    .detail[data-open="true"] .detail-inner { opacity: 1; transform: none; transition-delay: 140ms; }
+    .detail-row { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 4px 12px; font-size: 0.95rem; }
+    .detail-row span:first-child { color: var(--muted); }
+    .detail-row span { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    .verify {
+      justify-self: start;
+      margin-top: 4px;
+      display: inline-block;
+      padding: 0.65rem 1.2rem;
+      background: var(--pink);
+      color: #1B1F3B;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 250ms cubic-bezier(.34,1.3,.64,1), box-shadow 250ms;
+    }
+    .verify:hover { transform: translate(-3px, -3px); box-shadow: 4px 4px 0 var(--blue); color: #1B1F3B; }
+    .pending { color: var(--muted); font-size: 0.95rem; margin: 0; }
+    .vault-note { margin: 1.6rem 0 0; color: var(--muted); font-size: 0.92rem; }
+
+    /* ---------- Education ---------- */
+    .route { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    .route li {
+      display: grid;
+      grid-template-columns: 9.5rem minmax(0, 1fr);
+      gap: 4px 20px;
+      padding: 1.1rem 1.2rem;
+      border: 2px solid var(--blue);
+      background: var(--card);
+      transition: transform 300ms cubic-bezier(.34,1.3,.64,1), background 250ms;
+    }
+    .route li:hover { transform: translateX(6px); }
+    .route li.current { background: var(--yellow); color: #1B1F3B; border-color: #1B1F3B; }
+    .years {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--blue);
+    }
+    .route li.current .years { color: #1B1F3B; }
+    .route .name { font-weight: 700; margin: 0; }
+    .route .where { margin: 0.15rem 0 0; font-size: 0.95rem; color: var(--muted); }
+    .route li.current .where { color: #1B1F3B; }
+    .route li.current .name::before {
+      content: "";
+      display: inline-block;
+      width: 0.65rem; height: 0.65rem; border-radius: 50%;
+      background: var(--pink);
+      margin-right: 0.55rem; vertical-align: 0.06em;
+      animation: drift 2.4s ease-in-out infinite;
+    }
+    .langs { margin: 1.6rem 0 0; color: var(--muted); }
+    .langs b { color: var(--text); font-weight: 600; }
+
+    /* ---------- Contact & Sign-off ---------- */
+    .contact-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+    .contact-list li {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      align-items: center;
+      padding: 0.85rem 1.1rem;
+      background: var(--card);
+      border: 2px solid var(--blue);
+      font-variant-numeric: tabular-nums;
+    }
+    .contact-list .k {
+      min-width: 5.5rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: lowercase;
+    }
+
+    .signoff {
+      padding-block: clamp(56px, 10vh, 96px) 72px;
+      border-top: 2px solid var(--blue);
+    }
+    .signoff-line {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 800;
+      font-stretch: 85%;
+      font-size: clamp(2.2rem, 6.5vw, 4.6rem);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: var(--blue);
+      margin: 0 0 1.5rem;
+      text-wrap: balance;
+    }
+    .signoff-row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+    .signoff-row span { font-weight: 600; }
+
+    /* ---------- Narrow screens ---------- */
+    @media (max-width: 860px) {
+      .section { grid-template-columns: minmax(0, 1fr); }
+      .section > h2 { position: static; }
+    }
+    @media (max-width: 560px) {
+      body { font-size: 1rem; }
+      .about-notes li:nth-child(2), .about-notes li:nth-child(3) { margin-left: 0; }
+      .xp-inner { padding-left: 0.4rem; }
+      .stage-btn { grid-template-columns: 2.2rem minmax(0, 1fr) auto; }
+      .stage-tool { display: none; }
+      .detail-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .route li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .xp-inner, .detail-inner { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topbar" aria-label="Primary navigation">
+      <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#project">Lab Project</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="top">
+    <h1 class="hero-name">S.Ramkumar</h1>
+    <p class="hero-role">Currently pursuing MCA (2025–2027) at Madurai Kamaraj University (MKU), Madurai, focusing on network security, penetration testing, and SOC operations.</p>
+    <p class="hero-subnote">Building hands-on security labs, inspecting network traffic, and documenting how exposures look from both sides.</p>
+  </header>
+
+  <section class="section" id="about">
+    <h2>About</h2>
+    <div class="body">
+      <p class="about-lead">I am S.Ramkumar, an MCA student at <mark>Madurai Kamaraj University</mark> learning by testing and observing systems.</p>
+      <p class="about-intro">I enjoy setting up practice environments, scanning and probing services safely in isolated labs, and analyzing packet captures and logs to understand what happens on the wire. My goal is to grow into a strong cybersecurity or SOC role where careful investigation and clear reporting matter.</p>
+      <ul class="about-notes">
+        <li><strong>What I study</strong><span>Master of Computer Applications (MKU, 2025–2027) alongside networking, Linux, vulnerability assessment, penetration testing, and traffic analysis.</span></li>
+        <li><strong>What I want</strong><span>An internship or entry-level role in cybersecurity or SOC operations, where I can contribute and keep learning on real-world workflows.</span></li>
+        <li><strong>How I work</strong><span>I record each testing step and match it against traffic and system logs so every finding is reproducible and clear.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="project">
+    <h2>Lab project</h2>
+    <div class="body">
+      <h3 class="project-title">Hybrid SOC and Penetration Testing Lab Architecture</h3>
+      <p class="project-sub">A personal cybersecurity lab for testing and monitoring in one environment.</p>
+      <ul class="tools" aria-label="Tools used"><li>Nmap</li><li>Metasploit</li><li>Wireshark</li><li>Linux</li></ul>
+
+      <ul class="stages" id="stages"></ul>
+
+      <a class="repo" href="https://github.com/ramstacked/Hybrid-SOC-Penetration-Testing-Lab-Architecture" target="_blank" rel="noopener">Read the project on GitHub</a>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <h2>Skills</h2>
+    <div class="body">
+      <ul class="tabs" role="tablist" id="tabs"></ul>
+      <div class="tool-panel" id="toolPanel" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <section class="section" id="certifications">
+    <h2>Certifications</h2>
+    <div class="body">
+      <div class="vault-bar">
+        <div class="seg" role="group" aria-label="Filter certificates">
+          <button type="button" aria-pressed="true" data-filter="all">All</button>
+          <button type="button" aria-pressed="false" data-filter="Udemy">Udemy</button>
+          <button type="button" aria-pressed="false" data-filter="TryHackMe">TryHackMe</button>
+        </div>
+        <span class="vault-count" id="vaultCount"></span>
+      </div>
+      <ul class="vault" id="vault"></ul>
+      <p class="vault-note">Select a certificate to see its details. Certificates marked "Link to add" are not yet linked to their verification page.</p>
+    </div>
+  </section>
+
+  <section class="section" id="education">
+    <h2>Education</h2>
+    <div class="body">
+      <ol class="route">
+        <li class="current">
+          <span class="years">2025 to 2027</span>
+          <div>
+            <p class="name">Master of Computer Applications (MCA)</p>
+            <p class="where">Madurai Kamaraj University (MKU), in progress</p>
+          </div>
+        </li>
+        <li>
+          <span class="years">B.Sc.</span>
+          <div>
+            <p class="name">Computer Science</p>
+            <p class="where">Yadava College</p>
+          </div>
+        </li>
+        <li>
+          <span class="years">School</span>
+          <div>
+            <p class="name">Higher Secondary School</p>
+            <p class="where">Sethurajan Padama Higher Secondary School</p>
+          </div>
+        </li>
+      </ol>
+      <p class="langs">Languages: <b>English</b>, <b>Tamil</b></p>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <h2>Contact</h2>
+    <div class="body">
+      <ul class="contact-list">
+        <li>
+          <span class="k">email</span>
+          <span>ramkumarfullstrdev@gmail.com</span>
+          <button class="copy" type="button" data-copy="ramkumarfullstrdev@gmail.com">Copy</button>
+        </li>
+        <li>
+          <span class="k">phone</span>
+          <span>9345114576</span>
+          <button class="copy" type="button" data-copy="9345114576">Copy</button>
+        </li>
+        <li>
+          <span class="k">github</span>
+          <a href="https://github.com/ramstacked" target="_blank" rel="noopener">github.com/ramstacked</a>
+        </li>
+        <li>
+          <span class="k">linkedin</span>
+          <span>Ramkumar S</span>
+        </li>
+        <li>
+          <span class="k">based</span>
+          <span>Madurai, Tamil Nadu, India</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<script>
+const STAGES = [
+  { title: "Build the lab", tool: "Linux", text: "I set up a practice lab to learn basic security testing and security monitoring in one environment." },
+  { title: "Find what is running", tool: "Nmap", text: "I used Nmap to identify hosts and the services running on them, which is the first thing I check on any network." },
+  { title: "Practise exploitation", tool: "Metasploit", text: "I practised Metasploit in a controlled lab, using intentionally vulnerable machines, so every test stays contained." },
+  { title: "Read the traffic", tool: "Wireshark", text: "I used Wireshark to inspect network traffic and recognise activity such as scans and login attempts." },
+  { title: "Write it down", tool: "Notes", text: "I documented each testing step and reviewed the related traffic, which builds the troubleshooting habit I want at work." }
+];
+const stagesEl = document.getElementById("stages");
+STAGES.forEach((s, i) => {
+  const li = document.createElement("li");
+  li.className = "stage";
+  const id = "stage-" + i;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "stage-btn";
+  btn.setAttribute("aria-expanded", "false");
+  btn.setAttribute("aria-controls", id);
+
+  const num = document.createElement("span");
+  num.className = "stage-num";
+  num.setAttribute("aria-hidden", "true");
+  num.textContent = String(i + 1).padStart(2, "0");
+  const title = document.createElement("span");
+  title.className = "stage-title";
+  title.textContent = s.title;
+  const tool = document.createElement("span");
+  tool.className = "stage-tool";
+  tool.textContent = s.tool;
+  const plus = document.createElement("span");
+  plus.className = "stage-plus";
+  plus.setAttribute("aria-hidden", "true");
+  const titleWrap = document.createElement("span");
+  titleWrap.style.cssText = "display:flex;flex-wrap:wrap;align-items:baseline;gap:0 0.2rem;";
+  titleWrap.append(title, tool);
+  btn.append(num, titleWrap, plus);
+
+  const xp = document.createElement("div");
+  xp.className = "xp";
+  xp.id = id;
+  xp.dataset.open = "false";
+  const inner = document.createElement("div");
+  const box = document.createElement("div");
+  box.className = "xp-inner";
+  const p = document.createElement("p");
+  p.textContent = s.text;
+  box.appendChild(p);
+  inner.appendChild(box);
+  xp.appendChild(inner);
+
+  btn.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!open));
+    xp.dataset.open = String(!open);
+  });
+  li.append(btn, xp);
+  stagesEl.appendChild(li);
+});
+
+const TOOLS = [
+  { label: "Security tools", note: "The tools I use most in the lab.", items: ["Nmap", "Metasploit Framework", "Wireshark"] },
+  { label: "Systems", note: "Operating systems I work in.", items: ["Kali Linux", "Linux", "Windows", "Git"] },
+  { label: "Networking", note: "The network knowledge I use when reading traffic.", items: ["TCP/IP", "DNS", "DHCP", "Firewalls", "VPN", "OSI model", "Subnetting"] },
+  { label: "Security work", note: "The practices I am building towards at work.", items: ["Vulnerability assessment", "Penetration testing", "SOC monitoring", "Log analysis", "Incident response basics"] }
+];
+const tabsEl = document.getElementById("tabs");
+const panel = document.getElementById("toolPanel");
+function showTool(idx) {
+  const t = TOOLS[idx];
+  [...tabsEl.querySelectorAll(".tab")].forEach((b, i) => b.setAttribute("aria-selected", String(i === idx)));
+  panel.innerHTML = "";
+  panel.classList.remove("swap");
+  void panel.offsetWidth;
+  panel.classList.add("swap");
+  const p = document.createElement("p");
+  p.className = "lead-s";
+  p.textContent = t.note;
+  const ul = document.createElement("ul");
+  ul.className = "chips";
+  t.items.forEach((item, i) => {
+    const li = document.createElement("li");
+    li.style.setProperty("--i", i);
+    li.textContent = item;
+    ul.appendChild(li);
+  });
+  panel.append(p, ul);
+}
+TOOLS.forEach((t, i) => {
+  const li = document.createElement("li");
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "tab";
+  b.setAttribute("role", "tab");
+  b.textContent = t.label;
+  b.addEventListener("click", () => showTool(i));
+  b.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      const n = (i + (e.key === "ArrowRight" ? 1 : TOOLS.length - 1)) % TOOLS.length;
+      tabsEl.querySelectorAll(".tab")[n].focus();
+      showTool(n);
+    }
+  });
+  li.appendChild(b);
+  tabsEl.appendChild(li);
+});
+showTool(0);
+
+const CERTS = [
+  { issuer: "Udemy", name: "Complete Wireshark Course From Level 0 to Advanced For 2026", date: "9 Feb 2026", hours: "8 hours", id: "UC-3fbc7c62-9216-4554-896a-d73a8d35530d", url: "https://ude.my/UC-3fbc7c62-9216-4554-896a-d73a8d35530d" },
+  { issuer: "Udemy", name: "The Complete Linux Security Training Course: All In One", date: "9 Feb 2026", hours: "6.5 hours", id: "UC-adcf0a5b-bd8e-486c-99e6-0ef0c252afed", url: "https://ude.my/UC-adcf0a5b-bd8e-486c-99e6-0ef0c252afed" },
+  { issuer: "Udemy", name: "Metasploit Framework: Penetration Testing with Metasploit", date: "9 Feb 2026", hours: "15.5 hours", id: "UC-48e02234-7b13-41e9-8e2e-560cfef56a2b", url: "https://ude.my/UC-48e02234-7b13-41e9-8e2e-560cfef56a2b" },
+  { issuer: "Udemy", name: "pfSense: Network Security and Firewall Management", date: "9 Feb 2026", hours: "5.5 hours", id: "UC-7d12d79f-117e-4db2-9ada-9f3a4758c117", url: "https://ude.my/UC-7d12d79f-117e-4db2-9ada-9f3a4758c117" },
+  { issuer: "Udemy", name: "Python Hacking: Build 15+ Penetration Testing Tools [2026]", date: "9 Feb 2026", hours: "14.5 hours", id: "UC-87c8d112-6c77-4c00-ba46-6f035f775cc9", url: "https://ude.my/UC-87c8d112-6c77-4c00-ba46-6f035f775cc9" },
+  { issuer: "Udemy", name: "Nmap", date: "", hours: "", id: "", url: "" },
+  { issuer: "TryHackMe", name: "SOC Level 1", date: "", hours: "", id: "", url: "" },
+  { issuer: "TryHackMe", name: "Pre Security learning path", date: "8 Nov 2026", hours: "19 hours 10 mins", id: "", url: "" },
+  { issuer: "TryHackMe", name: "Web Fundamentals (Legacy) learning path", date: "9 Nov 2026", hours: "20 hours 50 mins", id: "", url: "" }
+];
+const vault = document.getElementById("vault");
+const countEl = document.getElementById("vaultCount");
+
+function setRow(li, open) {
+  li.classList.toggle("open", open);
+  li.querySelector(".sheet").setAttribute("aria-expanded", String(open));
+  li.querySelector(".detail").dataset.open = String(open);
+}
+
+CERTS.forEach((c, i) => {
+  const li = document.createElement("li");
+  li.dataset.issuer = c.issuer;
+  li.style.setProperty("--i", i);
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "sheet";
+  btn.setAttribute("aria-expanded", "false");
+
+  const top = document.createElement("span");
+  top.className = "sheet-top";
+  const issuer = document.createElement("span");
+  issuer.className = "sheet-issuer";
+  issuer.textContent = c.issuer;
+  const seal = document.createElement("span");
+  seal.className = "seal";
+  seal.setAttribute("aria-hidden", "true");
+  seal.textContent = c.hours ? c.hours.split(" ")[0] + "h" : "–";
+  top.append(issuer, seal);
+
+  const name = document.createElement("span");
+  name.className = "sheet-name";
+  name.textContent = c.name;
+
+  const foot = document.createElement("span");
+  foot.className = "sheet-foot";
+  const f1 = document.createElement("span");
+  f1.textContent = c.date || "Date to add";
+  const f2 = document.createElement("span");
+  f2.textContent = c.url ? "Verified link" : "Link to add";
+  foot.append(f1, f2);
+  btn.append(top, name, foot);
+
+  const detail = document.createElement("div");
+  detail.className = "detail";
+  detail.dataset.open = "false";
+  const dInner = document.createElement("div");
+  const rows = document.createElement("div");
+  rows.className = "detail-inner";
+  const addRow = (k, v) => {
+    const r = document.createElement("div");
+    r.className = "detail-row";
+    const a = document.createElement("span"); a.textContent = k;
+    const b = document.createElement("span"); b.textContent = v;
+    r.append(a, b);
+    rows.appendChild(r);
+  };
+  addRow("Issued by", c.issuer);
+  if (c.date) addRow("Completed", c.date);
+  if (c.hours) addRow("Course length", c.hours);
+  if (c.id) addRow("Certificate no.", c.id);
+  if (c.url) {
+    const a = document.createElement("a");
+    a.href = c.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.className = "verify";
+    a.textContent = "View certificate";
+    rows.appendChild(a);
+  } else {
+    const p = document.createElement("p");
+    p.className = "pending";
+    p.textContent = "The verification link for this certificate is not added yet.";
+    rows.appendChild(p);
+  }
+  dInner.appendChild(rows);
+  detail.appendChild(dInner);
+
+  btn.addEventListener("click", () => {
+    const open = !li.classList.contains("open");
+    vault.querySelectorAll(":scope > li.open").forEach(other => { if (other !== li) setRow(other, false); });
+    setRow(li, open);
+  });
+
+  const wrap = document.createElement("div");
+  wrap.style.cssText = "display:flex;flex-direction:column;height:100%;";
+  wrap.append(btn, detail);
+  li.appendChild(wrap);
+  vault.appendChild(li);
+});
+
+function applyFilter(f) {
+  let shown = 0;
+  vault.querySelectorAll(":scope > li").forEach(li => {
+    const match = f === "all" || li.dataset.issuer === f;
+    li.hidden = !match;
+    if (match) shown++;
+    if (!match) setRow(li, false);
+  });
+  countEl.textContent = shown + " of " + CERTS.length + " shown";
+  document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === f)));
+}
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => applyFilter(b.dataset.filter)));
+applyFilter("all");
+
+document.querySelectorAll("[data-copy]").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      btn.textContent = "Copied";
+    } catch (e) {
+      const row = btn.parentElement;
+      const range = document.createRange();
+      range.selectNodeContents(row.querySelectorAll("span")[1] || row);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      btn.textContent = "Selected";
+    }
+    setTimeout(() => { btn.textContent = "Copy"; }, 1600);
+  });
+});
+</script>
+</body>
+</html>
+ 
